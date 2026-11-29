@@ -1,3 +1,5 @@
+> Historical adopted definition, retained for traceability. For this portfolio edition, use the current MANIFEST_SHA256.txt and the commands/results in docs/testing.md. Historical package paths and original hashes below describe the frozen academic package. Delivery-checker changes in this edition add failure diagnostics only. New execution is reported separately; earlier deviations remain unchanged.
+
 # AT-X1-S1, version 1.0 (successor to AT-X1)
 
 **Status: ADOPTED prospectively by the Product Owner on 2026-10-28 (decision DEC-20261028-U9-TEST-035).** It does **not** replace or rewrite AT-X1. The original AT-X1 definition, its result and deviation DEV-R41-01 are unchanged. Use AT-X1-S1 for R4.1 and later; report it under its own ID and version.

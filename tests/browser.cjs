@@ -2,13 +2,13 @@
 // Optional browser verification: use an existing Playwright installation.
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{spawn}=require('child_process');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'evidence');
+const root=path.resolve(__dirname,'..'),out=path.resolve(process.argv[2]||path.join(require('os').tmpdir(),'campus-food-link-results'));
 const results=[],errors=[];
 const check=(id,expected,actual)=>{assert.deepEqual(actual,expected,id);results.push({id,expected,actual,status:'Pass'});};
 const opts=process.env.CFL_CHROMIUM?{executablePath:process.env.CFL_CHROMIUM}:{};
 let browser,server;
 (async()=>{
- fs.mkdirSync(path.join(out,'screenshots'),{recursive:true});
+ fs.mkdirSync(out,{recursive:true});
  server=spawn(process.execPath,['tools/serve.js','app','8800'],{cwd:root,stdio:['ignore','pipe','pipe']});
  await new Promise((resolve,reject)=>{server.once('error',reject);server.once('exit',c=>reject(Error('Server exited '+c)));server.stdout.on('data',d=>{if(String(d).includes('serving'))resolve();});setTimeout(()=>reject(Error('Server readiness timeout')),10000).unref();});
  browser=await chromium.launch({headless:true,...opts});
@@ -17,7 +17,7 @@ let browser,server;
  const db=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('campusFoodLinkDB')));
  const login=async(user,password)=>{await page.locator('#username').fill(user);await page.locator('#password').fill(password);await page.locator('#login-form button').click();};
  const logout=()=>page.locator('[data-screen]:not([hidden]) [data-action="logout"]').click();
- const shot=async(name)=>page.locator('[data-screen]:not([hidden])').screenshot({path:path.join(out,'screenshots',name+'.png')});
+ const shot=async(name)=>{if(process.env.CFL_CAPTURE_SCREENSHOTS==='1')await page.locator('[data-screen]:not([hidden])').screenshot({path:path.join(out,name+'.png')});};
  await page.goto('http://127.0.0.1:8800/');
  check('startup/seed', [3,1,0,50],await db().then(d=>[d.accounts.length,d.vendors.length,d.orders.length,d.accounts[0].balance]));
  await shot('01-login');
@@ -55,20 +55,25 @@ let browser,server;
  check('refund/exactly-once',[37.75,1,false],await page.evaluate(()=>[campusFoodLinkDB.accounts[0].balance,campusFoodLinkDB.transactionLog.filter(t=>t.transaction_type==='Order Refund').length,rejectOrder(campusFoodLinkDB,2,2)]));
  await logout();await login('admin@campus.edu','admin');await page.locator('#show-report').click();
  await page.locator('#demo-open').click();check('demo/confirmation-required',true,await page.locator('#demo-load').isDisabled());await page.locator('#demo-cancel').focus();await page.keyboard.press('Enter');check('focus/demo-cancel','demo-open',await page.evaluate(()=>document.activeElement.id));check('demo/cancel-preserves-data',2,(await db()).orders.length);
- await page.locator('#demo-open').click();await page.locator('#demo-confirm').check();await page.locator('#demo-load').focus();await page.keyboard.press('Enter');check('focus/demo-load','demo-open',await page.evaluate(()=>document.activeElement.id));
+ await page.locator('#demo-open').click();await page.locator('#demo-confirm').check();await page.locator('#demo-load').focus();await page.keyboard.press('Enter');check('focus/demo-replace','report-type',await page.evaluate(()=>document.activeElement.id));
  check('demo/fixture',[4,10,29],await db().then(d=>[d.vendors.length,d.accounts.length,d.orders.length]));
  for(const type of ['vendor-volume','peak-demand','system-usage']){await page.locator('#report-type').selectOption(type);await page.locator('#show-report').click();check('reports/'+type,true,(await page.locator('#report-output').innerText()).length>100);}
- await page.locator('#report-type').selectOption('vendor-volume');await page.locator('#report-from').fill('2026-10-20');await page.locator('#report-to').fill('2026-10-21');await page.locator('#report-vendor').selectOption('2');await page.locator('#show-report').click();
- const filtered=await page.locator('#report-output').innerText();check('reports/vendor-date-count',true,filtered.includes('Orders included: 6'));
- const fixture=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/expected_values.json')));const expectedCase=fixture.cases.find(c=>c.criteria.vendor===2&&c.criteria.from==='2026-10-20'&&c.criteria.to==='2026-10-21');assert(expectedCase,'Exact filtered fixture missing');
- check('reports/vendor-date-net',true,filtered.includes('$'+(expectedCase.volumeTotals.net/100).toFixed(2)));
+ // Check actual rendered totals and the filtered row against the independent fixture.
+ await page.locator('#report-type').selectOption('vendor-volume');await page.locator('#show-report').click();
+ check('reports/rendered-total',['All shown vendors','29','2','2','2','20','3','$179.50','49','$6.90','yes'],await page.locator('#report-output tbody tr').last().locator('td').allTextContents());
+ await page.locator('#report-from').fill('2026-10-20');await page.locator('#report-to').fill('2026-10-21');await page.locator('#report-vendor').selectOption('2');await page.locator('#show-report').click();
+ const expectedCase=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/expected_values.json'))).cases.find(c=>c.criteria.from==='2026-10-20'&&c.criteria.to==='2026-10-21'&&c.criteria.vendor===2);
+ if(!expectedCase)throw Error('Independent filtered fixture missing');
+ const row=expectedCase.volume[0],money=c=>'$'+(c/100).toFixed(2);
+ check('reports/rendered-filtered-row',[row.vendor,String(row.placed),...['Order Placed','Preparing','Ready for Pickup','Completed','Rejected'].map(s=>String(row.byStatus[s])),money(row.net),String(row.items),money(row.avg),'yes'],await page.locator('#report-output tbody tr').first().locator('td').allTextContents());
+ check('reports/rendered-filter-context',true,await page.locator('#report-output .report-context').evaluate(e=>e.textContent.includes('Campus Grill')&&e.textContent.includes('2026-10-20')&&e.textContent.includes('2026-10-21')&&e.textContent.includes('Orders included: 6')));
  await page.locator('#report-to').fill('');await page.locator('#report-vendor').selectOption('');
  await page.locator('#report-from').fill('2026-02-30');await page.locator('#show-report').click();check('reports/date-validation',true,(await page.locator('#report-message').innerText()).includes('valid date'));
  await page.locator('#report-from').fill('');await page.locator('#report-type').selectOption('vendor-volume');await page.locator('#show-report').click();await shot('07-admin-report');
  await logout();await login('maria.chen@campus.edu','student');await page.locator('[data-screen="menu"] [data-go="vendors"]').click();await shot('03-vendor-selection');
  await page.locator('[data-select-vendor="2"]').click();check('validation/unavailable-item',true,await page.getByRole('button',{name:'Unavailable',exact:true}).isDisabled());
  await page.locator('[data-add-item]:enabled').first().click();await page.locator('[data-screen="menu"] [data-go="vendors"]').click();await page.locator('[data-select-vendor="3"]').click();check('validation/single-vendor',true,(await page.locator('#vendor-select-message').innerText()).includes('Submit or clear'));
- await page.locator('[data-screen="vendors"] [data-go="review"]').click();await page.locator('#clear-cart').focus();await page.keyboard.press('Enter');check('focus/clear-cart','review-title',await page.evaluate(()=>document.activeElement.id));await page.locator('[data-screen="review"] .nav-button[data-go="menu"]').click();
+ await page.locator('[data-screen="vendors"] [data-go="review"]').click();await page.locator('#clear-cart').focus();await page.keyboard.press('Enter');check('focus/clear-order','review-title',await page.evaluate(()=>document.activeElement.id));check('clear-order/submit-disabled',true,await page.locator('#submit-order').isDisabled());await page.locator('[data-screen="review"] .nav-button[data-go="menu"]').click();
  await page.evaluate(()=>{campusFoodLinkDB.accounts[0].balance=0;});await page.locator('[data-add-item]:enabled').first().click();await page.locator('[data-screen="menu"] [data-go="review"]').click();await page.locator('#submit-order').click();check('validation/insufficient-balance','Order total exceeds available balance.',await page.locator('#review-message').innerText());
  await logout();await login('admin@campus.edu','admin');await page.locator('#show-report').click();
  for(const width of [375,768,1280]){await page.setViewportSize({width,height:900});check('responsive/admin/'+width,true,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
@@ -97,7 +102,7 @@ let browser,server;
  await wp.locator('[data-add-item="1"]').click();await wp.locator('[data-screen="menu"] [data-go="review"]').click();await wp.locator('#submit-order').click();
  check('storage/write-failure-blocked',true,await wp.locator('#storage-error').isVisible());check('storage/write-failure-preserves-saved-bytes',saved,await wp.evaluate(()=>localStorage.getItem('campusFoodLinkDB')));await writes.close();
  const stale=await context.newPage();await stale.goto('http://127.0.0.1:8800/');const before=(await db()).orders.length;await page.evaluate(()=>createOrder(campusFoodLinkDB,1,1,[{menu_item_id:3,quantity:1}]));await stale.evaluate(()=>createOrder(campusFoodLinkDB,1,1,[{menu_item_id:1,quantity:1}]));edge.push({id:'storage/stale-tab',expectedWithoutConcurrency:'Two independent writes would add two orders',observed:{before,after:(await db()).orders.length,lostWrite:(await db()).orders.length===before+1},status:'Known limitation'});await stale.close();
- fs.writeFileSync(path.join(out,'browser-results.json'),JSON.stringify({executedAt:new Date().toISOString(),browser:browser.version(),executedBy:'Codex AI implementation self-verification',results,edge},null,2));
+ fs.writeFileSync(path.join(out,'browser-results.json'),JSON.stringify({executedAt:new Date().toISOString(),node:process.version,exitCode:0,command:'node tests/browser.cjs [private-output-directory]',uniqueAssertions:results.length,browser:browser.version(),executedBy: process.env.CFL_TEST_EXECUTOR || 'Local runner (operator not specified)',results,edge},null,2));
  console.log(results.length+' browser assertions passed; '+edge.length+' documented edge observations');
 })().catch(e=>{console.error(e);fs.writeFileSync(path.join(out,'browser-failure.json'),JSON.stringify({error:e.message,results},null,2));process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();if(server)server.kill();});
 

@@ -1,3 +1,9 @@
 node_modules/
 evidence/
+test-results/
+private-audit/
+work/
+IMPLEMENTATION-HANDOFF.md
+QA-HANDOFF.md
 *.log
+*.zip

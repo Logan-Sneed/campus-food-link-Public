@@ -2,11 +2,14 @@
   "name": "campus-food-link",
   "version": "0.1.0",
   "private": true,
-  "description": "Local educational portfolio candidate; publication rights unresolved",
+  "description": "Educational CampusFoodLink+ portfolio edition; browser-local simulation",
   "scripts": {
     "start": "node tools/serve.js app 8800",
     "test": "node tests/run.cjs",
-    "test:browser": "node tests/browser.cjs"
+    "test:browser": "node tests/browser.cjs",
+    "test:docs": "node tests/docs.cjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

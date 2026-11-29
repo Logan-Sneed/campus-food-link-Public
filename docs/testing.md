@@ -1,50 +1,47 @@
 # Testing and verification
 
-The portfolio release was reviewed and exercised separately from its implementation preparation. Automated checks use fictional data and disposable browser contexts; they are not human usability testing or production certification. The original academic result remains historical: 59 executed cases, 57 unconditional passes and two deviations. It is not added to the new totals below.
+Final-remediation checks were executed by Codex (AI), using Node.js 24.22.3 on Windows and Playwright 1.62.1 / Chromium 151.0.7922.34 for browser checks. Raw records are retained privately and excluded from the public edition. Scripts reproduce the checks without those records.
 
 ## Reproduce
 
-Requires Node.js 20+. From a disposable checkout with free loopback ports 8800–8802:
+From the repository root, with ports 8800–8802 free:
 
 ```sh
 node tools/verify-inventory.cjs
 node tests/run.cjs
-```
-
-The suites use Node built-ins; the optional browser suite needs Playwright and Chromium:
-
-```sh
-npm install --no-save --package-lock=false playwright@1.62.1
-npx playwright install chromium
 node tests/browser.cjs
+node tests/docs.cjs
 ```
 
-An existing Playwright installation can be selected through NODE_PATH, and CFL_CHROMIUM may select an installed Chromium executable. No personal paths are embedded. The final verification used Node.js 24.18.0 on Windows and Chromium 151.0.7922.34. The release is a static application: no build step, application dependency or API key is required.
+The core suite uses Node built-ins. Browser/document checks require an existing Playwright installation. If needed, use `npm install --no-save --package-lock=false playwright@1.62.1` and `npx playwright install chromium`. This is a test-only dependency, not an application dependency.
 
-## Executed results
+Suites write raw output outside the repository to the operating system temporary directory under `campus-food-link-results`. Supply a private output directory as the first argument to retain it elsewhere. `NODE_PATH` may select an existing Playwright installation; `CFL_CHROMIUM` may select an installed Chromium. Selected screenshots are not rewritten by default. Stop interactive servers before the browser suite, which starts and stops its own server.
 
-| Check | Verified result |
-|---|---|
-| JavaScript syntax | Seven entry points parse |
-| Logic and financial/lifecycle guards | 16 groups, 83 named checks pass |
-| Independently generated expected values | Seven dataset cases match retained fixture |
-| Local-server security | 43 checks pass per run, three runs |
-| Asset delivery and server lifecycle | 18 checks pass per run, two runs |
-| Browser | 54 assertions pass |
-| Responsive documentation | Seven HTML documents at 375, 768 and 1440 pixels; 21 checks pass |
+## Unique checks and repeated execution
 
-See [machine-readable release results](verification-results.json) and [release summary](release-summary.md). Test output is written under ignored evidence/. Browser screenshots are written to evidence/screenshots/ and do not overwrite the curated docs/assets images. Verify the release inventory before tests and dependency installation. Original private test evidence remains preserved separately; the public edition includes a concise result record rather than all internal logs.
+| Suite | Unique checks per execution | Final execution policy |
+|---|---:|---|
+| Logic | 16 groups / 83 assertions | One run |
+| Independent expected values | Regenerated object compared with retained fixture | One run |
+| Server security | 43 checks | Three runs; repetitions are not additional unique checks |
+| Delivery/restart | 18 checks | Two runs; repetitions are not additional unique checks |
+| Browser | 56 assertions | One run |
+| Document layouts | 56 assertions across seven HTML files at 375px and 1280px | One run |
 
-The revised logic harness compares each of seven complete report datasets once, then covers boundaries, validation, financial reconciliation, fulfillment, refunds, ownership, role checks and demo reset. It removes duplicated report summaries and an unconditional placeholder from the previous 18-group/80-entry harness. The new 83 count means named checks, several of which compare multiple fields; it is not an atomic-assertion count. A deliberately altered expected report value is verified to fail the relevant test.
+The old harness counted the same combined report comparison three times. It now records one group containing seven independent fixture cases comparing all three report families. The unconditional pass was removed. These current totals supersede the earlier portfolio tally without rewriting historical academic results.
 
-Browser coverage includes ordering, the $12.25 reference order, persisted reload, terminal fulfillment, exactly-once refund, all report views, UTC date validation, an exact Campus Grill filter (six orders and $38.25 net for October 20–21, 2026), demo confirmation/cancel, unavailable items, one-vendor carts, insufficient balance, 375/768/1280 layouts, mobile submission, keyboard focus, active hover contrast and safe handling of supported storage failures. The added keyboard checks cover clearing the cart and loading/canceling demo data.
+Browser checks assert rendered aggregate values, a Campus Grill row filtered to October 20–21, 2026, and its displayed criteria. They also check focus after Clear Order, demo cancellation and replacement, plus fulfillment, refunds, validation, persistence, storage failure and mobile ordering. A stale-tab lost update is a known limitation, not a passing concurrency check.
 
-## Adopted successor tests
+Records identify executor, timestamps, runtime, commands, exit codes and expected/actual results. Raw timestamps use UTC; user-facing dates use America/Guatemala. No cross-suite combined pass percentage is calculated. An earlier delivery execution completed only 3/5 rapid restart cycles (17/18 checks); the failure is preserved privately. Its isolated reproduction passed all 18. Final repeat disposition appears in the release notes.
 
-TC-012-S1 v1.0: candidate role controls, invalid login, fulfillment states, terminal immutability, Vendor ordering refusal and repeat-preparation refusal are exercised. AT-X1-S1 v1.0: required server/delivery steps pass; the optional historical vulnerable-server control was not rerun. Definitions are retained in tests/definitions. Predecessor deviations are not rewritten.
+JavaScript syntax was checked with `node --check`. Lint was not run because no linter is configured. No type-check command was run. No build was performed: this static application has no compilation step.
 
-## Limits
+## Historical boundary and coverage limits
 
-Stale tabs can overwrite newer localStorage state; use one tab and one origin/profile. This was reproduced and remains an explicit limitation. Nested record/reference corruption is not fully validated. Browser emulation is not physical-device testing; a screen-reader audit, true browser zoom, every keyboard route and alternative browser engines are not comprehensively verified. No full WCAG, concurrency, load or production-security certification is claimed.
+Academic R4.1 remains 59 executed cases, 57 unconditional passes and two deviations. Adopted successor definitions TC-012-S1 and AT-X1-S1 remain distinct from predecessors. The informational vulnerable-server control was not rerun. The report PDF exports the corrected portfolio source; it does not recreate the original academic DOCX or establish its original page count.
 
-Lint was not run because no linter is configured. No type-check command was run because none is configured. No build was run because no compilation step exists. Syntax checks are reported separately from lint/type checking.
+Scripted keyboard checks and emulated widths do not establish full screen-reader, physical-device, human usability, load, production-security or concurrent-tab qualification.
+
+## Synchronized public release
+
+The final selection has 67 public files, 65 inventory payload entries and 66 manifest entries. The approved corrected report is 78 pages; the preserved presentation is ten slides with a ten-page PDF viewing edition. `.gitattributes` preserves exact checkout bytes. All ten JavaScript entry points are syntax checked. [Sanitized execution summary](verification-results.json) · [Release summary](release-summary.md) · [Release notes](release-notes.md).

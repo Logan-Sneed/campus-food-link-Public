@@ -18,14 +18,12 @@ localStorage.removeItem('campusFoodLinkDB'); location.reload();
 
 Never use `localStorage.clear()`. Loading the fixed demo fixture also replaces all current records and requires explicit in-app confirmation. Reload preserves saved records but ends login and drops the unsent cart. Administrator follow-up decisions are on-screen only.
 
-## Candidate privacy review
+## Selected-content privacy
 
-The package review covers textual secret/credential patterns, personal paths, non-demo contact addresses, instructor references, Office XML/relationships/metadata, image metadata and visible selected images. Automated pattern scanning cannot prove the absence of every sensitive detail or establish ownership. Release checks and their boundaries are summarized in testing.md; original raw evidence remains privately preserved. Retained deck and historical planning images were visually inspected; their publication rights are still unresolved.
+The selected edition was reviewed for secret patterns, private contact details and machine paths, document and image metadata, and visible assets. Raw records remain outside the public package. Only owner attribution and fictional campus.edu demonstration identities are intentionally retained.
 
 Known interface limits: some report columns require horizontal scrolling on desktop/tablet; mobile tables stack; disabled controls are intentionally visually muted. No screen-reader certification, comprehensive contrast audit, physical-device testing, or human usability study is claimed. Vendor menu editing and Administrator account/balance adjustment remain absent.
 
-## Distribution and academic origin
+## Ownership and edition status
 
-The owner explicitly authorizes public release and affirms authorship/ownership of the selected materials. Course handouts, rubrics, templates, readings, discussions, grading information and private history are excluded. No open-source license or institutional endorsement is implied. See [attribution](../ATTRIBUTION.md).
-
-The original Unit 9 repository DOCX's exact submitted identity and native-rendered pagination remain unverified. The PDF here is a rendering of the curated HTML adaptation and does not establish the original DOCX page count.
+The owner confirms ownership and authorizes this public portfolio edition. Academic origin and course-scenario attribution remain accurate. No open-source license has been applied or requested. Publication of source and documents does not deploy the application or establish production readiness.

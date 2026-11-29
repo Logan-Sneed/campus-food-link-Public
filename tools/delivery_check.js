@@ -20,13 +20,14 @@ let fail = 0;
 const line = (ok, msg) => { if (!ok) fail++; console.log((ok ? 'PASS ' : 'FAIL ') + msg); };
 
 function startServer() {
-  const child = spawn(process.execPath, [path.resolve(process.argv[2] || path.join(pkg, 'tools', 'serve.js')), path.join(pkg, 'app'), String(PORT)], { stdio: ['ignore', 'pipe', 'ignore'] });
-  let ready = false; let exited = false;
+  const child = spawn(process.execPath, [path.resolve(process.argv[2] || path.join(pkg, 'tools', 'serve.js')), path.join(pkg, 'app'), String(PORT)], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let ready = false; let exited = false; let diagnostic = '';
   child.stdout.on('data', (d) => { if (String(d).includes('serving')) ready = true; });
+  child.stderr.on('data', (d) => { diagnostic += String(d); });
   child.on('exit', () => { exited = true; });
   return new Promise(async (resolve) => {
     for (let i = 0; i < 50 && !ready && !exited; i++) await new Promise((r) => setTimeout(r, 100));
-    resolve({ child, ready });
+    resolve({ child, ready, diagnostic });
   });
 }
 function stopServer(child) { return new Promise((resolve) => { child.once('exit', () => resolve()); child.kill(); setTimeout(resolve, 3000); }); }
@@ -83,12 +84,13 @@ const get = (p, extra) => 'GET ' + p + ' HTTP/1.1\r\nHost: 127.0.0.1:' + PORT + 
   let cycles = 0;
   for (let c = 0; c < 5; c++) {
     const s = await startServer();
-    if (!s.ready) break;
+    if (!s.ready) { console.log(`INFO restart cycle ${c + 1}: server not ready; ${s.diagnostic || 'no server diagnostic'}`); break; }
     const r = await request(get('/script.js', 'Connection: close\r\n'), false);
     const ok = !r.timedOut && r.status === 200 && sha(r.body) === sha(files[1].bytes);
     await stopServer(s.child);
     const freed = await new Promise((resolve) => { const t = net.connect(PORT, '127.0.0.1'); t.on('connect', () => { t.destroy(); resolve(false); }); t.on('error', () => resolve(true)); });
     if (ok && freed) cycles++;
+    else console.log(`INFO restart cycle ${c + 1}: status=${r.status}, error=${r.err}, timedOut=${r.timedOut}, bytes=${r.body.length}, portReleased=${freed}`);
   }
   line(cycles === 5, `repeated startup and shutdown: ${cycles}/5 cycles started, served a complete script.js and released the port`);
   console.log(fail === 0 ? '\nALL DELIVERY CHECKS PASSED' : '\n' + fail + ' CHECK(S) FAILED');

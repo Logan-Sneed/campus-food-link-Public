@@ -15,7 +15,7 @@ Original requirements and design/test associations are retained in final report 
 | NFR01 | Mobile ordering usability | Emulated responsive evidence | 375/768/1280 widths; no physical-device or human usability claim |
 | NFR02 | Keyboard-accessible interface | Targeted remediation and checks | Vendor keyboard progression, focus, visible headings and navigation; broader assistive-tech audit pending |
 | NFR03 | Security | Partial client checks + hardened local delivery | Server security 43/43 ×3; no production security claim |
-| NFR04 | Data integrity and reliability | Supported scenarios; single-tab restriction | Logic 80 checks, reload persistence, corrupted/unavailable/write-failure storage tests; stale-tab loss reproduced |
+| NFR04 | Data integrity and reliability | Supported scenarios; single-tab restriction | Current logic: 16 groups / 83 assertions; reload persistence, corrupted/unavailable/write-failure storage tests; stale-tab loss reproduced |
 | NFR05 | Extendible data model | Four-vendor demonstration | 4 vendors / 10 accounts / 29 orders; no load or concurrency qualification |
 
-SC01–SC03 were accepted as met within the academic prototype scope on October 28, 2026 (DEC-20261028-U9-ACCEPT-034). That acceptance belongs to the frozen original. The portfolio derivative has its own release verification; academic acceptance is not a production certification. No production or business-impact metric is claimed.
+SC01–SC03 were accepted as met within the academic prototype scope on October 28, 2026 (DEC-20261028-U9-ACCEPT-034). That acceptance belongs to the frozen original. This derivative requires its own independent QA and owner disposition. No production or business-impact metric is claimed.

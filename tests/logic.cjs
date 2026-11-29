@@ -1,8 +1,8 @@
 'use strict';
-// Logic acceptance tests, AI-agent-executed. Runs the selected script.js inside a Node vm
+// Logic acceptance tests run the selected portfolio script.js inside a Node vm
 // with stubbed DOM objects and an in-memory localStorage, then exercises its functions and compares
 // report output with expected_values.json (computed independently by expected_values_generator.js).
-// Usage: node tests/logic.cjs <script.js> <expected_values.json> <output json>
+// Usage: node tests/logic.cjs <script.js> <expected_values.json> <private output json>
 const fs = require('fs');
 const vm = require('vm');
 const crypto = require('crypto');
@@ -82,7 +82,11 @@ function compareCase(api, db, c) {
 {
   const { api, db } = demoApp();
   const perCase = expected.cases.map((c) => ({ id: c.id, diffs: compareCase(api, db, c).diffs }));
-  record('AT-R1-R3', perCase.map(c => ({ name: c.id + ': all three reports match independently computed expected values', pass: c.diffs.length === 0, actual: c.diffs.length ? JSON.stringify(c.diffs) : 'match' })));
+  record('AT-R1-R3#combined', perCase.map((c) => ({
+    name: c.id + ': all three report families match independently calculated values',
+    pass: c.diffs.length === 0,
+    actual: c.diffs.length ? c.diffs : 'All compared report fields match'
+  })));
 }
 
 // ================= AT-R4: boundaries via API =================
@@ -358,7 +362,7 @@ function reconcile(api, db) {
   ]);
 }
 
-const out = { executedBy: 'Codex final release verification; not human QA', method: 'Node vm running the portfolio release script.js with stubbed DOM and in-memory localStorage; report comparisons are grouped once per expected dataset case', scriptSha256: crypto.createHash('sha256').update(src).digest('hex'), expectedSha256: crypto.createHash('sha256').update(fs.readFileSync(process.argv[3])).digest('hex'), executedAt: new Date().toISOString(), results };
+const out = { executedBy: process.env.CFL_TEST_EXECUTOR || 'Local runner (operator not specified)', method: 'Node vm running the portfolio release script.js with stubbed DOM and in-memory localStorage', scriptSha256: crypto.createHash('sha256').update(src).digest('hex'), expectedSha256: crypto.createHash('sha256').update(fs.readFileSync(process.argv[3])).digest('hex'), executedAt: new Date().toISOString(), results };
 fs.writeFileSync(process.argv[4], JSON.stringify(out, null, 1));
 for (const r of results) console.log((r.result === 'Pass' ? 'PASS ' : 'FAIL ') + r.id + ' (' + r.parts.length + ' checks)' + (r.result === 'Fail' ? ' :: ' + r.parts.filter((p) => !p.pass).map((p) => p.name + ' -> ' + p.actual).join(' || ') : ''));
 console.log('\n' + results.filter((r) => r.result === 'Pass').length + ' of ' + results.length + ' logic groups passed');

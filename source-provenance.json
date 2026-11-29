@@ -8,8 +8,10 @@
     "planning": "Owner-created charter, WBS, RACI, schedule, risk register, workflows and wireframes",
     "screenshots": "Eight actual portfolio-candidate application captures with fictional records; historical figures separately labeled"
   },
-  "adaptation": "Selected original report sections 3–11, two user guides, planning artifacts and ten presentation slides; actual architecture/data model supplied as SVG. No original private Git history included.",
-  "releaseChanges": "Keyboard focus fixes, honest test accounting and report-value checks, responsive document wrapping, corrected cross-references, PDF viewing editions and public presentation cleanup.",
+  "adaptation": "Selected original report sections 3\u00e2\u20ac\u201c11, two user guides, planning artifacts and ten presentation slides; actual architecture/data model supplied as SVG. No original private Git history included.",
+  "releaseChanges": "Verified corrected application/tests and 78-page report; portable documentation suite; regenerated planning/guide PDFs; public README, presentation pair and Windows byte-preservation retained. Private evidence and detailed provenance excluded.",
   "contributions": "Owner product/project direction and review; Claude and Codex AI-assisted code, documentation and automated verification; see ATTRIBUTION.md",
-  "distribution": "Owner affirms creation/ownership and authorizes public release; no institutional exception or blanket open-source license asserted"
+  "distribution": "Owner affirms creation/ownership and authorizes public release; no institutional exception or blanket open-source license asserted",
+  "correctedPacketSha256": "56c4c614ab47ab3d3667f19ecc110e7407a271c284f37283bc1e5dfb065b1fb8",
+  "publicBaselineCommit": "d78e1d785c685b36ede064d73639914ce2554214"
 }

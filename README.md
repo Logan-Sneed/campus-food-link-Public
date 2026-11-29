@@ -21,7 +21,7 @@ Campus dining was the project’s academic business scenario: fragmented orderin
 
 ## Run locally
 
-Requires Node.js 20 or later. Release verification uses Node.js **24.18.0** and Chromium **151.0.7922.34** on Windows. No application dependencies, account registration, API keys, or build step.
+Requires Node.js 20 or later. Release verification uses Node.js **24.22.3** and Chromium **151.0.7922.34** on Windows. No application dependencies, account registration, API keys, or build step.
 
 ```sh
 node tools/serve.js app 8800
@@ -50,18 +50,20 @@ Plain HTML, CSS, and JavaScript; browser localStorage; a Node.js loopback static
 From this folder:
 
 ```sh
+node tools/verify-inventory.cjs
 node tests/run.cjs
 ```
 
-Release verification: **16/16 logic groups (83 named checks)**, independently regenerated expected values, **43/43 server security checks on three runs**, **18/18 delivery checks on two runs**, and **54/54 browser assertions**. Seven JavaScript entry points passed `node --check`. The revised logic count removes repeated summaries and an unconditional placeholder; named checks may compare multiple fields. [Results and coverage](docs/testing.md).
+Release verification: **16/16 logic groups (83 named checks)**, independently regenerated expected values, **43/43 server security checks on three runs**, **18/18 delivery checks on two runs**, **56/56 browser assertions**, and **56/56 documentation layout checks**. Ten JavaScript entry points passed `node --check`. The revised logic count removes repeated summaries and an unconditional placeholder; named checks may compare multiple fields. [Results and coverage](docs/testing.md).
 
 Optional browser suite, using an existing Playwright 1.62.1 installation and its Chromium browser:
 
 ```sh
 node tests/browser.cjs
+node tests/docs.cjs
 ```
 
-Browser results, setup details, exact commands, successor test dispositions, and historical evidence boundaries are in [testing](docs/testing.md). Historical acceptance reported 59 cases, 57 unconditional passes, and two deviations; that is not a claim of 59 new executions.
+Raw test output defaults to the operating-system temporary directory or a supplied private output directory; curated screenshots are preserved. Browser results, setup details, exact commands, successor test dispositions, and historical evidence boundaries are in [testing](docs/testing.md). Historical acceptance reported 59 cases, 57 unconditional passes, and two deviations; that is not a claim of 59 new executions.
 
 ## Project management case study
 
@@ -71,10 +73,10 @@ The project demonstrates requirements analysis, scope control, architecture and 
 
 ## Limits, origin, and attribution
 
-This derivative starts from **R4.1 Final Handoff Revision 2**, accepted October 28, 2026 with documented limitations. The archive is preserved; this candidate has no inherited Git history. Its bounded changes are in [the change log](docs/changes.md).
+This derivative starts from **R4.1 Final Handoff Revision 2**, accepted October 28, 2026 with documented limitations. The archive is preserved; the public repository preserves its public history without importing private academic Git history. Its bounded changes are in [the change log](docs/changes.md).
 
 Login, authorization, balances, and refunds are simulated. Data is editable in the browser; simultaneous tabs can overwrite changes. Vendor menu editing and Administrator account/balance management are unimplemented. No real payments, production authentication, SQL database, backup service, or production scalability is provided. [Security and limitations](docs/security-and-limitations.md).
 
-Logan Sneed defined and controlled scope, made business decisions, created management and design artifacts, directed corrections, reviewed evidence, and accepted the academic release. AI agents authored application code, assisted with documents, and executed recorded automated tests. This candidate was curated, remediated, and self-verified by Codex. Review and approval are distinct from manual authorship or execution. [Contribution and rights record](ATTRIBUTION.md).
+Logan Sneed defined and controlled scope, made business decisions, created management and design artifacts, directed corrections, reviewed evidence, and accepted the academic release. AI agents authored application code, assisted with documents, and executed recorded automated tests. This edition was curated, remediated, and self-verified by Codex; the separate auditor verifies the published result independently. Review and approval are distinct from manual authorship or execution. [Contribution and rights record](ATTRIBUTION.md).
 
-**Licensing:** no blanket open-source license is granted. Owner attribution and distribution context are recorded in [ATTRIBUTION.md](ATTRIBUTION.md). [Security and limitations](docs/security-and-limitations.md) · [Release verification](docs/release-summary.md) · [File inventory](FILE-INVENTORY.json)
+**Licensing:** no blanket open-source license is granted. Owner attribution and distribution context are recorded in [ATTRIBUTION.md](ATTRIBUTION.md). [Security and limitations](docs/security-and-limitations.md) · [Release verification](docs/release-summary.md) · [Release notes](docs/release-notes.md) · [Report source](docs/final-project-report.html) · [File inventory](FILE-INVENTORY.json)

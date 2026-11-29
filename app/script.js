@@ -1529,7 +1529,6 @@ document.querySelector("#demo-load").addEventListener("click", () => {
   }
   const result = loadDemoData(state.activeAccountId);
   document.querySelector("#demo-warning").hidden = true;
-  document.querySelector("#demo-open").focus();
   if (!result.ok) {
     document.querySelector("#demo-message").textContent = result.reason;
     return;
@@ -1540,6 +1539,7 @@ document.querySelector("#demo-load").addEventListener("click", () => {
   document.querySelector("#followup-panel").hidden = true;
   state.report = null;
   renderAdminScreen();
+  document.querySelector("#report-type").focus();
 });
 
 /* =========================================================================
