@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6050,
-      "sha256": "fa4365a5588e8f2b13484c4b269afeb57ef9f8f455a9471bd24e2c2c449d34b6"
+      "bytes": 6044,
+      "sha256": "b7ab8ee9f6b2623c35c359ede11998a8082f6251822f49d705beca10b2ff9bd8"
     },
     {
       "path": "app/index.html",
@@ -128,14 +128,19 @@
       "sha256": "0dbb3bece51eb4512f7c5e30ca56784f667ebf5373bc76e42ead2ddd88649e75"
     },
     {
+      "path": "docs/charter.pdf",
+      "bytes": 56552,
+      "sha256": "ad19833ec431db681abff2788e4103e3fd37543951906d92d192fe6bf763d72c"
+    },
+    {
       "path": "docs/decisions-and-lessons.md",
       "bytes": 1840,
       "sha256": "8cec43a7f37d04bd24ee123f979e3da47fcb4ff54b2d1700d4f1bd80a9395539"
     },
     {
       "path": "docs/final-presentation.pdf",
-      "bytes": 1095437,
-      "sha256": "b0f97c7008c5ef009089d4e6b71ac94c06f628fe205ffedde572514f97edc2f9"
+      "bytes": 1095333,
+      "sha256": "6cf38f15dc1fa86e485a8b479ffe4d66e6234df6d11e4f5d5a79009bd09c8e75"
     },
     {
       "path": "docs/final-presentation.pptx",
@@ -149,8 +154,8 @@
     },
     {
       "path": "docs/final-project-report.pdf",
-      "bytes": 905308,
-      "sha256": "77bf07ca8c911578841a51cde23eeee7ce7bb4c4dd0fcb4d9a3d5cfa80884fa1"
+      "bytes": 908341,
+      "sha256": "4d43f3536274d859af2107663be53630fb626a206cfa02ce25d2fe76d42602b7"
     },
     {
       "path": "docs/portfolio.css",
@@ -159,8 +164,8 @@
     },
     {
       "path": "docs/project-management.md",
-      "bytes": 2238,
-      "sha256": "775a1233df8ec9e715dfb3cf9ac7ac2819e7283bd15724ef747ff9f2c1569f67"
+      "bytes": 2233,
+      "sha256": "1b5308483a2c68adda0a4f0a8194b83356357f82e492ed5992bfdec5b5921d77"
     },
     {
       "path": "docs/raci.html",
@@ -168,9 +173,14 @@
       "sha256": "f1f4739f77008569726e8cf780256b510f2b9bb39e6a591b23a1795bd536c3fb"
     },
     {
+      "path": "docs/raci.pdf",
+      "bytes": 53339,
+      "sha256": "2e7ae1223092a8b3302a55401fd9bf0c7241f9570318aa2646f2296c61982a19"
+    },
+    {
       "path": "docs/release-summary.md",
-      "bytes": 2321,
-      "sha256": "88498f736ea7411be468cbdf6235613e4e8a6704a1f1c90cc633c0bce74b62ab"
+      "bytes": 2434,
+      "sha256": "fe84735bfba04fa36172abea73e301df8c2c4921cb96728b50af61e66786e1ec"
     },
     {
       "path": "docs/requirements.md",
@@ -183,9 +193,19 @@
       "sha256": "195b9859275cfc38672f92bd487e750ba3b133945414fa61152ef6c71e402ad5"
     },
     {
+      "path": "docs/risk-register.pdf",
+      "bytes": 61965,
+      "sha256": "bebd6f401f517d98c64513fc46b5cb9a2e4306af886bd4ece5cdcb8a447e88af"
+    },
+    {
       "path": "docs/schedule.html",
       "bytes": 3005,
       "sha256": "885bef8b585082736452c8e9150bba93f95100cd80bd20f378a50063ae96b43a"
+    },
+    {
+      "path": "docs/schedule.pdf",
+      "bytes": 180994,
+      "sha256": "25a44b40b5471e51f665bfb65c4ba936827bce0b8b4e66f98debb806cd94424a"
     },
     {
       "path": "docs/screenshots.md",
@@ -208,6 +228,11 @@
       "sha256": "b0c9b3e01e968fa622a13321638204c705f67066eaf9709f9a4a8e1b4e981ab1"
     },
     {
+      "path": "docs/user-guides.pdf",
+      "bytes": 113126,
+      "sha256": "26740409d4dbd6a44b7c2c7df9a775cde229e9aaad6502e613f01b822242f4ed"
+    },
+    {
       "path": "docs/verification-results.json",
       "bytes": 19546,
       "sha256": "229258688a4f54546ab07bcb884f79bdaa25bdc519ccb5f7baed9c2b5363c9f8"
@@ -216,6 +241,11 @@
       "path": "docs/wbs.html",
       "bytes": 15212,
       "sha256": "20f7d932e7cf5836fef00d92e2a9a28e529570551d84bc991c3dfe505c147186"
+    },
+    {
+      "path": "docs/wbs.pdf",
+      "bytes": 80927,
+      "sha256": "aadde028cca9f1683becb22fd91424ccadca466a62ac57ca32dcbdac7adc386e"
     },
     {
       "path": "package.json",

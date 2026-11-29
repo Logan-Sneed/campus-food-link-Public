@@ -6,7 +6,7 @@ Release verification passed 16 logic groups with 83 named checks, seven expected
 
 The [66-page curated final report](final-project-report.pdf) retains project initiation, requirements, stakeholders, planning, architecture, data model, implementation, risk, testing, acceptance and lessons. Its [HTML source](final-project-report.html) remains available. The [ten-slide PowerPoint](final-presentation.pptx) and [ten-page PDF viewing edition](final-presentation.pdf) retain the original presentation design. PDF presentation pages are rendered slide images; editable content remains in the PPTX.
 
-Eight application screenshots, five historical schedule/flow/wireframe PNGs and two implementation SVGs are retained. Project management includes charter, WBS, RACI, schedule, risk register, case study and decisions/lessons. Requirements and architecture documents distinguish delivered capabilities from planned work.
+Eight application screenshots, five historical schedule/flow/wireframe PNGs and two implementation SVGs are retained. Project management includes charter, WBS, RACI, schedule, risk register, case study and decisions/lessons. The five planning artifacts and combined user guides have PDF viewing editions as well as retained HTML sources. Requirements and architecture documents distinguish delivered capabilities from planned work.
 
 No blanket open-source license is applied. Course handouts, rubrics, templates, readings, discussions, grading information, private contact data, original private Git history and internal handoff/migration logs are excluded. Original evidence remains privately preserved. See [attribution](../ATTRIBUTION.md).
 

@@ -35,7 +35,7 @@ Open `http://127.0.0.1:8800/`. Keep the terminal open. Use **one tab**, the same
 | Vendor | tony.russo@campus.edu | vendor |
 | Administrator | admin@campus.edu | admin |
 
-A new origin starts with one vendor, three accounts, and no orders. For the larger demonstration, sign in as Administrator and use **Load demo data**, then confirm replacement. This deletes current prototype data and loads four vendors, ten accounts, and 29 orders. Sign out and try the other roles in the same tab. [User guides and troubleshooting](docs/user-guides.html).
+A new origin starts with one vendor, three accounts, and no orders. For the larger demonstration, sign in as Administrator and use **Load demo data**, then confirm replacement. This deletes current prototype data and loads four vendors, ten accounts, and 29 orders. Sign out and try the other roles in the same tab. [User guides and troubleshooting](docs/user-guides.pdf).
 
 ## Technology and architecture
 
@@ -65,7 +65,7 @@ Browser results, setup details, exact commands, successor test dispositions, and
 
 ## Project management case study
 
-[Case study](docs/project-management.md) · [Charter](docs/charter.html) · [WBS](docs/wbs.html) · [RACI](docs/raci.html) · [Schedule](docs/schedule.html) · [Risk register](docs/risk-register.html) · [Decisions and lessons](docs/decisions-and-lessons.md)
+[Case study](docs/project-management.md) · [Charter](docs/charter.pdf) · [WBS](docs/wbs.pdf) · [RACI](docs/raci.pdf) · [Schedule](docs/schedule.pdf) · [Risk register](docs/risk-register.pdf) · [Decisions and lessons](docs/decisions-and-lessons.md)
 
 The project demonstrates requirements analysis, scope control, architecture and data design, iterative corrections, traceability, and controlled acceptance. The RACI describes one person fulfilling multiple roles; it does not imply a staffed client team.
 
