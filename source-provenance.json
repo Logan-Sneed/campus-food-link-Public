@@ -1,0 +1,15 @@
+{
+  "project": "CampusFoodLink+",
+  "origin": "Individual IT499 capstone by Logan Sneed at Purdue Global",
+  "academicBaseline": "R4.1 Final Handoff Revision 2; accepted October 28, 2026 with documented limitations",
+  "sourceArtifacts": {
+    "report": "Unit 9 project report repository export; exact submitted identity and original native pagination unverified",
+    "presentation": "Unit 10 final presentation; academic cover removed; ten adapted slides retained",
+    "planning": "Owner-created charter, WBS, RACI, schedule, risk register, workflows and wireframes",
+    "screenshots": "Eight actual portfolio-candidate application captures with fictional records; historical figures separately labeled"
+  },
+  "adaptation": "Selected original report sections 3–11, two user guides, planning artifacts and ten presentation slides; actual architecture/data model supplied as SVG. No original private Git history included.",
+  "releaseChanges": "Keyboard focus fixes, honest test accounting and report-value checks, responsive document wrapping, corrected cross-references, PDF viewing editions and public presentation cleanup.",
+  "contributions": "Owner product/project direction and review; Claude and Codex AI-assisted code, documentation and automated verification; see ATTRIBUTION.md",
+  "distribution": "Owner affirms creation/ownership and authorizes public release; no institutional exception or blanket open-source license asserted"
+}

@@ -1,0 +1,759 @@
+{
+  "executedAt": "2026-11-29T01:07:10.794Z",
+  "executor": "Codex final release verification; automated, not human usability testing",
+  "node": "v24.18.0",
+  "browser": "151.0.7922.34",
+  "applicationSha256": "637e08019ebcfd0aab61b1e26f132b02e78ab8db5acebfd997238e13566f0388",
+  "testCommands": [
+    {
+      "label": "syntax-app-script.js",
+      "command": "node --check app/script.js",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-tools-serve.js",
+      "command": "node --check tools/serve.js",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-tools-security_check.js",
+      "command": "node --check tools/security_check.js",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-tools-delivery_check.js",
+      "command": "node --check tools/delivery_check.js",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-tests-logic.cjs",
+      "command": "node --check tests/logic.cjs",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-tests-browser.cjs",
+      "command": "node --check tests/browser.cjs",
+      "exitCode": 0
+    },
+    {
+      "label": "syntax-tests-run.cjs",
+      "command": "node --check tests/run.cjs",
+      "exitCode": 0
+    },
+    {
+      "label": "logic",
+      "command": "node tests/logic.cjs app/script.js tests/fixtures/expected_values.json evidence/logic-results.json",
+      "exitCode": 0
+    },
+    {
+      "label": "expected-values",
+      "command": "node tests/expected-values.cjs app/script.js evidence/generated",
+      "exitCode": 0
+    },
+    {
+      "label": "security-1",
+      "command": "node tools/security_check.js",
+      "exitCode": 0
+    },
+    {
+      "label": "security-2",
+      "command": "node tools/security_check.js",
+      "exitCode": 0
+    },
+    {
+      "label": "security-3",
+      "command": "node tools/security_check.js",
+      "exitCode": 0
+    },
+    {
+      "label": "delivery-1",
+      "command": "node tools/delivery_check.js",
+      "exitCode": 0
+    },
+    {
+      "label": "delivery-2",
+      "command": "node tools/delivery_check.js",
+      "exitCode": 0
+    }
+  ],
+  "logic": {
+    "groups": 16,
+    "namedChecks": 83,
+    "groupResults": [
+      {
+        "id": "AT-R1-R3",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "R-ALL: all three reports match independently computed expected values",
+            "passed": true
+          },
+          {
+            "name": "R-D1: all three reports match independently computed expected values",
+            "passed": true
+          },
+          {
+            "name": "R-D20-21-V2: all three reports match independently computed expected values",
+            "passed": true
+          },
+          {
+            "name": "R-D22: all three reports match independently computed expected values",
+            "passed": true
+          },
+          {
+            "name": "R-FROM21: all three reports match independently computed expected values",
+            "passed": true
+          },
+          {
+            "name": "R-V4: all three reports match independently computed expected values",
+            "passed": true
+          },
+          {
+            "name": "R-EMPTY: all three reports match independently computed expected values",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-R4",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "2026-10-19 only includes 00:00:00.000Z and 23:59:59.999Z orders",
+            "passed": true
+          },
+          {
+            "name": "2026-10-20 only excludes 10-19 23:59:59.999Z and 10-21 00:00:00.000Z",
+            "passed": true
+          },
+          {
+            "name": "2026-10-21 includes 00:00:00.000Z, 11:59:59.999Z (hour 11), 12:00:00.000Z (hour 12)",
+            "passed": true
+          },
+          {
+            "name": "order at 12:59:59.999Z counts in hour 12 and 13:00:00.000Z in hour 13 (R-ALL hours 12=13, 13=1)",
+            "passed": true
+          },
+          {
+            "name": "four consecutive single days partition all 29 orders (no order lost or double counted)",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-R5#logic",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "baseline with no orders: zeros, null averages (displayed n/a), no peak, no exception",
+            "passed": true
+          },
+          {
+            "name": "range 2026-10-25 to 2026-10-26: zeros, null averages (displayed n/a), no peak, no exception",
+            "passed": true
+          },
+          {
+            "name": "vendor 4 (no orders): zeros, null averages (displayed n/a), no peak, no exception",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-R6",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "Rejected orders counted in placed and status counts",
+            "passed": true
+          },
+          {
+            "name": "Rejected orders excluded from net value and items sold",
+            "passed": true
+          },
+          {
+            "name": "Rejected orders included in demand (hour counts sum to 29)",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-R7#logic",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "one new $9.50 Campus Grill order changes orders +1, net +950c, items +2, hour 20 +1, usage net +950",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-R9",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "From after To",
+            "passed": true
+          },
+          {
+            "name": "2026-13-01",
+            "passed": true
+          },
+          {
+            "name": "2026-02-30",
+            "passed": true
+          },
+          {
+            "name": "10/19/2026",
+            "passed": true
+          },
+          {
+            "name": ">92 days: report still computed, day series replaced by the limit message, other tables present",
+            "passed": true
+          },
+          {
+            "name": "92 days exactly (2026-10-01 to 2026-12-31) still shows the day series",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-F1",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "after demo load: balances equal approved expected table",
+            "passed": true
+          },
+          {
+            "name": "after demo load: opening + sum(log) = balance for every student",
+            "passed": true
+          },
+          {
+            "name": "after a new order: reconciles",
+            "passed": true
+          },
+          {
+            "name": "after reject (and a repeated reject): reconciles; balance restored; exactly one refund row",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-F2",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "order_total = sum(quantity x price_at_order) for all 29 orders",
+            "passed": true
+          },
+          {
+            "name": "exactly one deduction per order; refund only for Rejected orders (ids 5, 14, 26)",
+            "passed": true
+          },
+          {
+            "name": "structure counts: 29 deductions, 3 refunds, 98 history rows, 38 order items",
+            "passed": true
+          },
+          {
+            "name": "each refund equals minus its deduction and the order total",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-F3",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "all 8 invalid submissions are refused with a reason",
+            "passed": true
+          },
+          {
+            "name": "database object and stored text identical before and after",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-F4",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "Preparing, Ready for Pickup, Completed all succeed and add no TransactionLog row and change no balance",
+            "passed": true
+          },
+          {
+            "name": "rejection adds exactly one TransactionLog row (an Order Refund)",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-V3",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "Placed -> Ready for Pickup",
+            "passed": true
+          },
+          {
+            "name": "Placed -> Completed",
+            "passed": true
+          },
+          {
+            "name": "Placed -> Rejected via advance",
+            "passed": true
+          },
+          {
+            "name": "Preparing -> Completed",
+            "passed": true
+          },
+          {
+            "name": "Preparing -> Preparing",
+            "passed": true
+          },
+          {
+            "name": "Preparing -> Order Placed (back)",
+            "passed": true
+          },
+          {
+            "name": "Ready -> Preparing (back)",
+            "passed": true
+          },
+          {
+            "name": "Ready -> Ready",
+            "passed": true
+          },
+          {
+            "name": "Completed -> Preparing",
+            "passed": true
+          },
+          {
+            "name": "Completed -> Completed",
+            "passed": true
+          },
+          {
+            "name": "Completed -> Ready",
+            "passed": true
+          },
+          {
+            "name": "Rejected -> Preparing",
+            "passed": true
+          },
+          {
+            "name": "Rejected -> Completed",
+            "passed": true
+          },
+          {
+            "name": "unknown order",
+            "passed": true
+          },
+          {
+            "name": "unknown status",
+            "passed": true
+          },
+          {
+            "name": "reject a Preparing order",
+            "passed": true
+          },
+          {
+            "name": "reject a Ready order",
+            "passed": true
+          },
+          {
+            "name": "reject a Completed order",
+            "passed": true
+          },
+          {
+            "name": "reject a Rejected order",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-V4#logic",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "vendor3 (account 5) beginPreparingOrder on Campus Grill order 19",
+            "passed": true
+          },
+          {
+            "name": "vendor3 advanceOrderStatus(19, Preparing)",
+            "passed": true
+          },
+          {
+            "name": "vendor3 rejectOrder(19)",
+            "passed": true
+          },
+          {
+            "name": "Tony (account 2) rejectOrder(19)",
+            "passed": true
+          },
+          {
+            "name": "Student Maria (account 1) beginPreparingOrder(19)",
+            "passed": true
+          },
+          {
+            "name": "Student Maria advanceOrderStatus(19, Preparing)",
+            "passed": true
+          },
+          {
+            "name": "Student Maria rejectOrder(19)",
+            "passed": true
+          },
+          {
+            "name": "Administrator (account 3) beginPreparingOrder(19)",
+            "passed": true
+          },
+          {
+            "name": "Administrator advanceOrderStatus(19, Preparing)",
+            "passed": true
+          },
+          {
+            "name": "Administrator rejectOrder(19)",
+            "passed": true
+          },
+          {
+            "name": "vendor account 4 acting on a Brick Oven order (15)",
+            "passed": true
+          },
+          {
+            "name": "owning vendor (account 4) beginPreparingOrder(19) succeeds",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-V6#logic",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "first reject succeeds: status Rejected, one refund row, balance +1225c",
+            "passed": true
+          },
+          {
+            "name": "three repeated rejectOrder calls return false and change nothing",
+            "passed": true
+          },
+          {
+            "name": "after a simulated reload (database rebuilt from stored text) a retry changes nothing",
+            "passed": true
+          },
+          {
+            "name": "reject after Preparing fails, no refund",
+            "passed": true
+          },
+          {
+            "name": "a deduction row that does not equal the order total makes rejectOrder refuse (no writes)",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-S4#logic",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "validateStudentOrder with inactive item 7 returns canContinue:false \"One or more selected items are not available.\"; storage unchanged",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-A2#logic",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "Maria (Student 1): getReportsForAccount and loadDemoData refused, storage unchanged",
+            "passed": true
+          },
+          {
+            "name": "Tony (Vendor 2): getReportsForAccount and loadDemoData refused, storage unchanged",
+            "passed": true
+          },
+          {
+            "name": "vendor2 (account 4): getReportsForAccount and loadDemoData refused, storage unchanged",
+            "passed": true
+          },
+          {
+            "name": "unknown account 999: getReportsForAccount and loadDemoData refused, storage unchanged",
+            "passed": true
+          },
+          {
+            "name": "Administrator (account 3) gets the report",
+            "passed": true
+          },
+          {
+            "name": "Administrator cannot place orders or change status",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "id": "AT-D1#logic",
+        "status": "Pass",
+        "checks": [
+          {
+            "name": "loader result: 29 orders, 4 vendors, 10 accounts, 3 Administrator-visible refunds",
+            "passed": true
+          },
+          {
+            "name": "status mix 20 Completed, 3 Rejected, 2 Ready for Pickup, 2 Preparing, 2 Order Placed",
+            "passed": true
+          },
+          {
+            "name": "standard baseline: Maria $50.00, 3 accounts, 1 vendor, 3 menu items, empty order tables",
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  "browserAssertions": [
+    {
+      "id": "startup/seed",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/1-invalid-login",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/2-student-role",
+      "status": "Pass"
+    },
+    {
+      "id": "validation/empty-cart",
+      "status": "Pass"
+    },
+    {
+      "id": "ordering/reference-total",
+      "status": "Pass"
+    },
+    {
+      "id": "ordering/deduction",
+      "status": "Pass"
+    },
+    {
+      "id": "persistence/reload",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/2-vendor-role",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/3-placed-controls",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/4-preparing-controls",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/4-no-reversal",
+      "status": "Pass"
+    },
+    {
+      "id": "focus/after-preparing",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/5-ready",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/6-completed",
+      "status": "Pass"
+    },
+    {
+      "id": "focus/terminal",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/6-terminal-immutable",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/7-vendor-cannot-order",
+      "status": "Pass"
+    },
+    {
+      "id": "TC-012-S1/8-no-repeat",
+      "status": "Pass"
+    },
+    {
+      "id": "refund/exactly-once",
+      "status": "Pass"
+    },
+    {
+      "id": "demo/confirmation-required",
+      "status": "Pass"
+    },
+    {
+      "id": "focus/demo-cancel",
+      "status": "Pass"
+    },
+    {
+      "id": "demo/cancel-preserves-data",
+      "status": "Pass"
+    },
+    {
+      "id": "focus/demo-load",
+      "status": "Pass"
+    },
+    {
+      "id": "demo/fixture",
+      "status": "Pass"
+    },
+    {
+      "id": "reports/vendor-volume",
+      "status": "Pass"
+    },
+    {
+      "id": "reports/peak-demand",
+      "status": "Pass"
+    },
+    {
+      "id": "reports/system-usage",
+      "status": "Pass"
+    },
+    {
+      "id": "reports/vendor-date-count",
+      "status": "Pass"
+    },
+    {
+      "id": "reports/vendor-date-net",
+      "status": "Pass"
+    },
+    {
+      "id": "reports/date-validation",
+      "status": "Pass"
+    },
+    {
+      "id": "validation/unavailable-item",
+      "status": "Pass"
+    },
+    {
+      "id": "validation/single-vendor",
+      "status": "Pass"
+    },
+    {
+      "id": "focus/clear-cart",
+      "status": "Pass"
+    },
+    {
+      "id": "validation/insufficient-balance",
+      "status": "Pass"
+    },
+    {
+      "id": "responsive/admin/375",
+      "status": "Pass"
+    },
+    {
+      "id": "responsive/admin/768",
+      "status": "Pass"
+    },
+    {
+      "id": "responsive/admin/1280",
+      "status": "Pass"
+    },
+    {
+      "id": "responsive/student/375",
+      "status": "Pass"
+    },
+    {
+      "id": "responsive/student/768",
+      "status": "Pass"
+    },
+    {
+      "id": "responsive/student/1280",
+      "status": "Pass"
+    },
+    {
+      "id": "responsive/mobile-ordering",
+      "status": "Pass"
+    },
+    {
+      "id": "contrast/active-hover",
+      "status": "Pass"
+    },
+    {
+      "id": "keyboard/visible-focus",
+      "status": "Pass"
+    },
+    {
+      "id": "accessibility/visible-h1",
+      "status": "Pass"
+    },
+    {
+      "id": "runtime/no-normal-page-errors",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/corrupt-blocked/{broken",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/corrupt-preserved/{broken",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/no-native-login/{broken",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/corrupt-blocked/{}",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/corrupt-preserved/{}",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/no-native-login/{}",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/unavailable-blocked",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/write-failure-blocked",
+      "status": "Pass"
+    },
+    {
+      "id": "storage/write-failure-preserves-saved-bytes",
+      "status": "Pass"
+    }
+  ],
+  "serverSecurity": {
+    "checksPerRun": 43,
+    "runs": 3
+  },
+  "delivery": {
+    "checksPerRun": 18,
+    "runs": 2
+  },
+  "expectedValueCases": 7,
+  "negativeControl": "Changing expected report net by one cent makes AT-R1-R3 fail, as required",
+  "documentation": {
+    "viewportChecks": 21,
+    "widths": [
+      375,
+      768,
+      1440
+    ],
+    "reportPages": 66,
+    "presentationSlides": 10,
+    "presentationPdfPages": 10,
+    "reportRenderReview": "All page contact sheets reviewed and representative dense/diagram pages inspected at full resolution",
+    "presentationReview": "All ten slides rendered and inspected; unchanged slides 1–9 pixel-identical to candidate render"
+  },
+  "limits": [
+    "Stale-tab lost update reproduced; single-tab use required",
+    "Not a full screen-reader, physical-device or cross-engine certification",
+    "No configured lint/type-check or compilation/build step"
+  ]
+}

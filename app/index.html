@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusFoodLink+ Prototype R4.1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="screen" data-screen="login" aria-labelledby="login-title">
+      <div class="panel login-panel">
+        <header class="screen-header centered">
+          <p class="eyebrow">Prototype R4.1</p>
+          <h1 id="login-title" tabindex="-1">CampusFoodLink+</h1>
+          <p>Simulated login only</p>
+        </header>
+
+        <form id="login-form" class="stack" novalidate>
+          <div class="field">
+            <label for="username">Email or username</label>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="button primary full-width" type="submit">Login</button>
+          <p id="login-message" class="form-message" role="alert" aria-live="polite"></p>
+        </form>
+
+        <aside class="prototype-note" aria-label="Simulated account information">
+          <strong>Simulated accounts (not real authentication)</strong>
+          <span>Student: maria.chen@campus.edu / student</span>
+          <span>Vendor: tony.russo@campus.edu / vendor</span>
+          <span>Administrator: admin@campus.edu / admin</span>
+          <span>After "Load demo data": student2 to student5@campus.edu / student; vendor2 to vendor4@campus.edu / vendor</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="menu" aria-labelledby="menu-title" hidden>
+      <div class="panel wide-panel">
+        <header class="screen-header">
+          <div>
+            <p class="eyebrow" id="menu-eyebrow">Student: Maria Chen</p>
+            <h1 id="menu-title" tabindex="-1">Brick Oven Express</h1>
+            <p id="menu-vendor-location">Student Union, Ground Floor</p>
+          </div>
+          <div class="balance-card" aria-label="Current simulated balance">
+            <span>Current Balance</span>
+            <strong>$50.00</strong>
+          </div>
+        </header>
+
+        <nav class="screen-nav" aria-label="Student navigation">
+          <button class="nav-button active" type="button" data-go="menu" aria-current="page">Menu</button>
+          <button class="nav-button" type="button" data-go="review">Order Review</button>
+          <button class="nav-button" type="button" data-go="status">Order Status</button>
+          <button class="nav-button" type="button" data-go="orders">My Orders</button>
+          <button class="nav-button" type="button" data-go="vendors">Vendors</button>
+          <button class="nav-button" type="button" data-action="logout">Sign Out</button>
+        </nav>
+
+        <div class="menu-list" id="menu-list" aria-label="Menu items"></div>
+
+        <p id="cart-message" class="form-message" role="status" aria-live="polite"></p>
+        <div class="actions end-aligned">
+          <button class="button primary" type="button" data-action="view-order">View Order <span id="cart-count">(0)</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="review" aria-labelledby="review-title" hidden>
+      <div class="panel wide-panel">
+        <header class="screen-header">
+          <div>
+            <p class="eyebrow" id="review-eyebrow">Maria Chen</p>
+            <h1 id="review-title" tabindex="-1">Order Review</h1>
+            <p id="review-vendor">Brick Oven Express</p>
+          </div>
+          <div class="balance-card" aria-label="Current simulated balance">
+            <span>Current Balance</span>
+            <strong>$50.00</strong>
+          </div>
+        </header>
+
+        <nav class="screen-nav" aria-label="Student navigation">
+          <button class="nav-button" type="button" data-go="menu">Menu</button>
+          <button class="nav-button active" type="button" data-go="review" aria-current="page">Order Review</button>
+          <button class="nav-button" type="button" data-go="status">Order Status</button>
+          <button class="nav-button" type="button" data-go="orders">My Orders</button>
+          <button class="nav-button" type="button" data-go="vendors">Vendors</button>
+          <button class="nav-button" type="button" data-action="logout">Sign Out</button>
+        </nav>
+
+        <div class="order-table" role="table" aria-label="Selected order items">
+          <div class="order-row order-heading" role="row">
+            <span role="columnheader">Item</span>
+            <span role="columnheader">Quantity</span>
+            <span role="columnheader">Price per item</span>
+            <span role="columnheader">Line total</span>
+          </div>
+          <div id="review-items"></div>
+          <div class="order-total" role="row">
+            <strong role="rowheader">Total</strong>
+            <strong id="review-total" role="cell">$0.00</strong>
+          </div>
+        </div>
+
+        <p id="review-message" class="form-message" role="alert" aria-live="polite"></p>
+        <div class="actions end-aligned">
+          <button class="button secondary" type="button" id="clear-cart" data-action="clear-cart">Clear Order</button>
+        </div>
+        <div class="actions split-actions">
+          <button class="button secondary" type="button" data-go="menu">Back/Edit</button>
+          <button class="button primary" id="submit-order" type="button">Submit Order</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="status" aria-labelledby="status-title" hidden>
+      <div class="panel wide-panel">
+        <header class="screen-header">
+          <div>
+            <p class="eyebrow" id="status-eyebrow">Student: Maria Chen</p>
+            <h1 id="status-title" tabindex="-1">Current Order Status</h1>
+          </div>
+        </header>
+
+        <nav class="screen-nav" aria-label="Student navigation">
+          <button class="nav-button" type="button" data-go="menu">Menu</button>
+          <button class="nav-button" type="button" data-go="review">Order Review</button>
+          <button class="nav-button active" type="button" data-go="status" aria-current="page">Order Status</button>
+          <button class="nav-button" type="button" data-go="orders">My Orders</button>
+          <button class="nav-button" type="button" data-go="vendors">Vendors</button>
+          <button class="nav-button" type="button" data-action="logout">Sign Out</button>
+        </nav>
+
+        <article class="order-card">
+          <div class="order-card-heading">
+            <div><span>Order</span><strong id="student-order-id">--</strong></div>
+            <div><span>Vendor</span><strong id="student-order-vendor">Brick Oven Express</strong></div>
+            <div><span>Order Total</span><strong id="student-order-total">$0.00</strong></div>
+          </div>
+          <div class="status-display" aria-live="polite">
+            <span>Current Status</span>
+            <strong id="student-status">Order Placed</strong>
+          </div>
+          <p id="student-refund-note" class="form-message" role="status"></p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="screen" data-screen="orders" aria-labelledby="orders-title" hidden>
+      <div class="panel wide-panel">
+        <header class="screen-header">
+          <div>
+            <p class="eyebrow" id="orders-eyebrow">Student: Maria Chen</p>
+            <h1 id="orders-title" tabindex="-1">My Orders</h1>
+          </div>
+        </header>
+
+        <nav class="screen-nav" aria-label="Student navigation">
+          <button class="nav-button" type="button" data-go="menu">Menu</button>
+          <button class="nav-button" type="button" data-go="review">Order Review</button>
+          <button class="nav-button" type="button" data-go="status">Order Status</button>
+          <button class="nav-button active" type="button" data-go="orders" aria-current="page">My Orders</button>
+          <button class="nav-button" type="button" data-go="vendors">Vendors</button>
+          <button class="nav-button" type="button" data-action="logout">Sign Out</button>
+        </nav>
+
+        <div id="orders-list"></div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="vendors" aria-labelledby="vendors-title" hidden>
+      <div class="panel wide-panel">
+        <header class="screen-header">
+          <div>
+            <p class="eyebrow" id="vendors-eyebrow">Student: Maria Chen</p>
+            <h1 id="vendors-title" tabindex="-1">Choose a Vendor</h1>
+          </div>
+        </header>
+
+        <nav class="screen-nav" aria-label="Student navigation">
+          <button class="nav-button" type="button" data-go="menu">Menu</button>
+          <button class="nav-button" type="button" data-go="review">Order Review</button>
+          <button class="nav-button" type="button" data-go="status">Order Status</button>
+          <button class="nav-button" type="button" data-go="orders">My Orders</button>
+          <button class="nav-button active" type="button" data-go="vendors" aria-current="page">Vendors</button>
+          <button class="nav-button" type="button" data-action="logout">Sign Out</button>
+        </nav>
+
+        <div class="menu-list" id="vendor-list" aria-label="Vendors"></div>
+        <p id="vendor-select-message" class="form-message" role="alert" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="vendor" aria-labelledby="vendor-title" hidden>
+      <div class="panel wide-panel">
+        <header class="screen-header">
+          <div>
+            <p class="eyebrow" id="vendor-eyebrow">Vendor user: Tony Russo</p>
+            <h1 id="vendor-title" tabindex="-1">Vendor Order Management</h1>
+            <p id="vendor-business">Brick Oven Express</p>
+          </div>
+        </header>
+
+        <nav class="screen-nav" aria-label="Vendor navigation">
+          <button class="nav-button active" type="button" data-go="vendor" aria-current="page">Vendor Order</button>
+          <button class="nav-button" type="button" data-action="logout">Sign Out</button>
+        </nav>
+
+        <article class="order-card">
+          <div class="order-card-heading">
+            <div><span>Order</span><strong id="vendor-order-id">--</strong></div>
+            <div><span>Student</span><strong id="vendor-order-student">--</strong></div>
+            <div><span>Order Total</span><strong id="vendor-order-total">$0.00</strong></div>
+          </div>
+          <ul class="item-summary" id="vendor-item-summary"></ul>
+          <div class="status-display compact-status" aria-live="polite">
+            <span>Current Status</span>
+            <strong id="vendor-status">Order Placed</strong>
+          </div>
+          <p id="vendor-message" class="form-message" role="status" aria-live="polite"></p>
+          <div class="actions split-actions">
+            <button class="button primary" id="begin-preparing" type="button">Begin Preparing (Accept Order)</button>
+            <button class="button danger" id="reject-order" type="button">Reject Order (refund student)</button>
+          </div>
+          <div class="actions split-actions">
+            <button class="button primary" id="mark-ready" type="button">Mark Ready for Pickup</button>
+            <button class="button primary" id="mark-completed" type="button">Mark Completed</button>
+          </div>
+        </article>
+
+        <h2 class="section-title">Incoming orders</h2>
+        <div id="vendor-orders-list"></div>
+      </div>
+    </section>
+
+    <section class="screen" data-screen="admin" aria-labelledby="admin-title" hidden>
+      <div class="panel wide-panel">
+        <header class="screen-header">
+          <div>
+            <p class="eyebrow" id="admin-eyebrow">Administrator: Alex Morgan</p>
+            <h1 id="admin-title" tabindex="-1">Operational Reporting Review</h1>
+            <p>Dining Services (simulated Administrator role)</p>
+          </div>
+        </header>
+
+        <nav class="screen-nav" aria-label="Administrator navigation">
+          <button class="nav-button active" type="button" data-go="admin" aria-current="page">Reports</button>
+          <button class="nav-button" type="button" data-action="logout">Sign Out</button>
+        </nav>
+
+        <form id="report-form" class="stack" novalidate>
+          <div class="field">
+            <label for="report-type">Report</label>
+            <select id="report-type" name="report-type">
+              <option value="vendor-volume">Vendor Order Volume</option>
+              <option value="peak-demand">Peak Demand</option>
+              <option value="system-usage">System Usage</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="report-from">From date (UTC, YYYY-MM-DD, optional)</label>
+            <input id="report-from" name="report-from" type="text" placeholder="YYYY-MM-DD" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="report-to">To date (UTC, YYYY-MM-DD, optional)</label>
+            <input id="report-to" name="report-to" type="text" placeholder="YYYY-MM-DD" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="report-vendor">Vendor filter</label>
+            <select id="report-vendor" name="report-vendor"></select>
+          </div>
+          <button class="button primary" id="show-report" type="submit">Show report</button>
+          <p id="report-message" class="form-message" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div id="report-output"></div>
+
+        <fieldset id="followup-panel" class="followup" hidden>
+          <legend>Follow-up decision (shown on screen only; not saved)</legend>
+          <div class="field">
+            <label><input type="radio" name="followup" id="followup-none" value="none"> No follow-up needed</label>
+            <label><input type="radio" name="followup" id="followup-needed" value="needed"> Follow-up needed</label>
+          </div>
+          <div class="field" id="followup-area-field" hidden>
+            <label for="followup-area">Area requiring further investigation</label>
+            <select id="followup-area" name="followup-area"></select>
+          </div>
+          <button class="button primary" id="complete-review" type="button">Complete review</button>
+          <p id="review-outcome" class="form-message" role="status" aria-live="polite"></p>
+        </fieldset>
+
+        <section class="demo-panel" aria-labelledby="demo-title">
+          <h2 id="demo-title" class="section-title">Demo data (TEST DATA)</h2>
+          <p>Loads a fixed demonstration data set for the reports. It replaces ALL current prototype data in this browser.</p>
+          <button class="button secondary" id="demo-open" type="button">Load demo data...</button>
+          <div id="demo-warning" hidden>
+            <p id="demo-warning-text" class="form-message" role="alert"></p>
+            <label><input type="checkbox" id="demo-confirm"> I understand this deletes the current prototype data</label>
+            <div class="actions split-actions">
+              <button class="button secondary" id="demo-cancel" type="button">Cancel</button>
+              <button class="button danger" id="demo-load" type="button" disabled>Replace all data with demo data</button>
+            </div>
+          </div>
+          <p id="demo-message" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

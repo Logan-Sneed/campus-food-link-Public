@@ -1,0 +1,1404 @@
+{
+ "balances": {
+  "1": 3300,
+  "7": 4975,
+  "8": 5575,
+  "9": 6375,
+  "10": 6825
+ },
+ "opening": {
+  "1": 5000,
+  "7": 10000,
+  "8": 10000,
+  "9": 10000,
+  "10": 10000
+ },
+ "orders": [
+  {
+   "id": 1,
+   "student": 7,
+   "vendor": 1,
+   "at": "2026-10-19T00:00:00.000Z",
+   "status": "Completed",
+   "totalC": 1225,
+   "qty": 3,
+   "rows": 4
+  },
+  {
+   "id": 2,
+   "student": 8,
+   "vendor": 2,
+   "at": "2026-10-19T09:15:00.000Z",
+   "status": "Completed",
+   "totalC": 950,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 3,
+   "student": 9,
+   "vendor": 3,
+   "at": "2026-10-19T12:05:30.000Z",
+   "status": "Completed",
+   "totalC": 925,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 4,
+   "student": 7,
+   "vendor": 1,
+   "at": "2026-10-19T12:45:00.000Z",
+   "status": "Completed",
+   "totalC": 350,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 5,
+   "student": 10,
+   "vendor": 2,
+   "at": "2026-10-19T12:59:59.999Z",
+   "status": "Rejected",
+   "totalC": 1300,
+   "qty": 2,
+   "rows": 2
+  },
+  {
+   "id": 6,
+   "student": 8,
+   "vendor": 3,
+   "at": "2026-10-19T13:00:00.000Z",
+   "status": "Completed",
+   "totalC": 1175,
+   "qty": 3,
+   "rows": 4
+  },
+  {
+   "id": 7,
+   "student": 1,
+   "vendor": 1,
+   "at": "2026-10-19T23:59:59.999Z",
+   "status": "Completed",
+   "totalC": 450,
+   "qty": 1,
+   "rows": 4
+  },
+  {
+   "id": 8,
+   "student": 7,
+   "vendor": 2,
+   "at": "2026-10-20T08:30:00.000Z",
+   "status": "Completed",
+   "totalC": 1050,
+   "qty": 4,
+   "rows": 4
+  },
+  {
+   "id": 9,
+   "student": 9,
+   "vendor": 1,
+   "at": "2026-10-20T12:10:00.000Z",
+   "status": "Completed",
+   "totalC": 650,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 10,
+   "student": 10,
+   "vendor": 3,
+   "at": "2026-10-20T12:20:00.000Z",
+   "status": "Ready for Pickup",
+   "totalC": 1450,
+   "qty": 2,
+   "rows": 3
+  },
+  {
+   "id": 11,
+   "student": 8,
+   "vendor": 2,
+   "at": "2026-10-20T12:40:00.000Z",
+   "status": "Preparing",
+   "totalC": 650,
+   "qty": 1,
+   "rows": 2
+  },
+  {
+   "id": 12,
+   "student": 1,
+   "vendor": 3,
+   "at": "2026-10-20T12:55:00.000Z",
+   "status": "Completed",
+   "totalC": 600,
+   "qty": 3,
+   "rows": 4
+  },
+  {
+   "id": 13,
+   "student": 7,
+   "vendor": 1,
+   "at": "2026-10-20T17:30:00.000Z",
+   "status": "Completed",
+   "totalC": 625,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 14,
+   "student": 9,
+   "vendor": 2,
+   "at": "2026-10-20T17:45:00.000Z",
+   "status": "Rejected",
+   "totalC": 300,
+   "qty": 1,
+   "rows": 2
+  },
+  {
+   "id": 15,
+   "student": 10,
+   "vendor": 1,
+   "at": "2026-10-20T23:00:00.000Z",
+   "status": "Order Placed",
+   "totalC": 325,
+   "qty": 1,
+   "rows": 1
+  },
+  {
+   "id": 16,
+   "student": 8,
+   "vendor": 1,
+   "at": "2026-10-21T00:00:00.000Z",
+   "status": "Completed",
+   "totalC": 900,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 17,
+   "student": 7,
+   "vendor": 3,
+   "at": "2026-10-21T11:59:59.999Z",
+   "status": "Completed",
+   "totalC": 550,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 18,
+   "student": 9,
+   "vendor": 2,
+   "at": "2026-10-21T12:00:00.000Z",
+   "status": "Completed",
+   "totalC": 875,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 19,
+   "student": 1,
+   "vendor": 2,
+   "at": "2026-10-21T12:30:00.000Z",
+   "status": "Order Placed",
+   "totalC": 650,
+   "qty": 1,
+   "rows": 1
+  },
+  {
+   "id": 20,
+   "student": 10,
+   "vendor": 3,
+   "at": "2026-10-21T12:45:00.000Z",
+   "status": "Completed",
+   "totalC": 950,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 21,
+   "student": 8,
+   "vendor": 1,
+   "at": "2026-10-21T18:00:00.000Z",
+   "status": "Completed",
+   "totalC": 525,
+   "qty": 3,
+   "rows": 4
+  },
+  {
+   "id": 22,
+   "student": 7,
+   "vendor": 2,
+   "at": "2026-10-21T18:30:00.000Z",
+   "status": "Completed",
+   "totalC": 600,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 23,
+   "student": 9,
+   "vendor": 3,
+   "at": "2026-10-22T07:00:00.000Z",
+   "status": "Completed",
+   "totalC": 725,
+   "qty": 1,
+   "rows": 4
+  },
+  {
+   "id": 24,
+   "student": 10,
+   "vendor": 1,
+   "at": "2026-10-22T12:00:00.000Z",
+   "status": "Preparing",
+   "totalC": 450,
+   "qty": 1,
+   "rows": 2
+  },
+  {
+   "id": 25,
+   "student": 8,
+   "vendor": 2,
+   "at": "2026-10-22T12:15:00.000Z",
+   "status": "Completed",
+   "totalC": 225,
+   "qty": 1,
+   "rows": 4
+  },
+  {
+   "id": 26,
+   "student": 1,
+   "vendor": 1,
+   "at": "2026-10-22T12:30:00.000Z",
+   "status": "Rejected",
+   "totalC": 500,
+   "qty": 2,
+   "rows": 2
+  },
+  {
+   "id": 27,
+   "student": 7,
+   "vendor": 3,
+   "at": "2026-10-22T19:00:00.000Z",
+   "status": "Completed",
+   "totalC": 400,
+   "qty": 2,
+   "rows": 4
+  },
+  {
+   "id": 28,
+   "student": 9,
+   "vendor": 1,
+   "at": "2026-10-22T19:20:00.000Z",
+   "status": "Ready for Pickup",
+   "totalC": 450,
+   "qty": 1,
+   "rows": 3
+  },
+  {
+   "id": 29,
+   "student": 7,
+   "vendor": 2,
+   "at": "2026-10-22T19:45:00.000Z",
+   "status": "Completed",
+   "totalC": 225,
+   "qty": 1,
+   "rows": 4
+  }
+ ],
+ "cases": [
+  {
+   "id": "R-ALL",
+   "desc": "All dates, all vendors",
+   "criteria": {
+    "id": "R-ALL",
+    "desc": "All dates, all vendors",
+    "from": "",
+    "to": "",
+    "vendor": null
+   },
+   "orderCount": 29,
+   "volume": [
+    {
+     "vendor": "Brick Oven Express",
+     "placed": 11,
+     "byStatus": {
+      "Order Placed": 1,
+      "Preparing": 1,
+      "Ready for Pickup": 1,
+      "Completed": 7,
+      "Rejected": 1
+     },
+     "net": 5950,
+     "items": 18,
+     "counted": 10,
+     "avg": 595
+    },
+    {
+     "vendor": "Campus Grill",
+     "placed": 10,
+     "byStatus": {
+      "Order Placed": 1,
+      "Preparing": 1,
+      "Ready for Pickup": 0,
+      "Completed": 6,
+      "Rejected": 2
+     },
+     "net": 5225,
+     "items": 14,
+     "counted": 8,
+     "avg": 653
+    },
+    {
+     "vendor": "Green Bowl",
+     "placed": 8,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 1,
+      "Completed": 7,
+      "Rejected": 0
+     },
+     "net": 6775,
+     "items": 17,
+     "counted": 8,
+     "avg": 847
+    },
+    {
+     "vendor": "Quiet Corner Cafe",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    }
+   ],
+   "volumeTotals": {
+    "placed": 29,
+    "net": 17950,
+    "items": 49,
+    "avg": 690
+   },
+   "peak": {
+    "hours": [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     13,
+     1,
+     0,
+     0,
+     0,
+     2,
+     2,
+     3,
+     0,
+     0,
+     0,
+     2
+    ],
+    "weekdays": [
+     0,
+     7,
+     8,
+     7,
+     7,
+     0,
+     0
+    ],
+    "days": {
+     "2026-10-19": 7,
+     "2026-10-20": 8,
+     "2026-10-21": 7,
+     "2026-10-22": 7
+    },
+    "peakHours": [
+     12
+    ],
+    "peakCount": 13,
+    "peakWeekdays": [
+     2
+    ],
+    "peakWeekdayCount": 8,
+    "perVendor": [
+     {
+      "vendor": "Brick Oven Express",
+      "peakHours": [
+       12
+      ],
+      "count": 4
+     },
+     {
+      "vendor": "Campus Grill",
+      "peakHours": [
+       12
+      ],
+      "count": 5
+     },
+     {
+      "vendor": "Green Bowl",
+      "peakHours": [
+       12
+      ],
+      "count": 4
+     },
+     {
+      "vendor": "Quiet Corner Cafe",
+      "peakHours": [],
+      "count": 0
+     }
+    ]
+   },
+   "usage": {
+    "total": 29,
+    "students": 5,
+    "perStudent": "5.80",
+    "byStatus": {
+     "Order Placed": 2,
+     "Preparing": 2,
+     "Ready for Pickup": 2,
+     "Completed": 20,
+     "Rejected": 3
+    },
+    "transitions": 69,
+    "deducted": 20050,
+    "refunded": 2100,
+    "net": 17950,
+    "vendorsWithOrders": 3,
+    "first": "2026-10-19T00:00:00.000Z",
+    "last": "2026-10-22T19:45:00.000Z"
+   }
+  },
+  {
+   "id": "R-D1",
+   "desc": "2026-10-19 only (includes 00:00:00.000Z and 23:59:59.999Z orders)",
+   "criteria": {
+    "id": "R-D1",
+    "desc": "2026-10-19 only (includes 00:00:00.000Z and 23:59:59.999Z orders)",
+    "from": "2026-10-19",
+    "to": "2026-10-19",
+    "vendor": null
+   },
+   "orderCount": 7,
+   "volume": [
+    {
+     "vendor": "Brick Oven Express",
+     "placed": 3,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 3,
+      "Rejected": 0
+     },
+     "net": 2025,
+     "items": 6,
+     "counted": 3,
+     "avg": 675
+    },
+    {
+     "vendor": "Campus Grill",
+     "placed": 2,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 1,
+      "Rejected": 1
+     },
+     "net": 950,
+     "items": 2,
+     "counted": 1,
+     "avg": 950
+    },
+    {
+     "vendor": "Green Bowl",
+     "placed": 2,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 2,
+      "Rejected": 0
+     },
+     "net": 2100,
+     "items": 5,
+     "counted": 2,
+     "avg": 1050
+    },
+    {
+     "vendor": "Quiet Corner Cafe",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    }
+   ],
+   "volumeTotals": {
+    "placed": 7,
+    "net": 5075,
+    "items": 13,
+    "avg": 846
+   },
+   "peak": {
+    "hours": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "weekdays": [
+     0,
+     7,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "days": {
+     "2026-10-19": 7
+    },
+    "peakHours": [
+     12
+    ],
+    "peakCount": 3,
+    "peakWeekdays": [
+     1
+    ],
+    "peakWeekdayCount": 7,
+    "perVendor": [
+     {
+      "vendor": "Brick Oven Express",
+      "peakHours": [
+       0,
+       12,
+       23
+      ],
+      "count": 1
+     },
+     {
+      "vendor": "Campus Grill",
+      "peakHours": [
+       9,
+       12
+      ],
+      "count": 1
+     },
+     {
+      "vendor": "Green Bowl",
+      "peakHours": [
+       12,
+       13
+      ],
+      "count": 1
+     },
+     {
+      "vendor": "Quiet Corner Cafe",
+      "peakHours": [],
+      "count": 0
+     }
+    ]
+   },
+   "usage": {
+    "total": 7,
+    "students": 5,
+    "perStudent": "1.40",
+    "byStatus": {
+     "Order Placed": 0,
+     "Preparing": 0,
+     "Ready for Pickup": 0,
+     "Completed": 6,
+     "Rejected": 1
+    },
+    "transitions": 19,
+    "deducted": 6375,
+    "refunded": 1300,
+    "net": 5075,
+    "vendorsWithOrders": 3,
+    "first": "2026-10-19T00:00:00.000Z",
+    "last": "2026-10-19T23:59:59.999Z"
+   }
+  },
+  {
+   "id": "R-D20-21-V2",
+   "desc": "2026-10-20 to 2026-10-21, vendor 2 (Campus Grill)",
+   "criteria": {
+    "id": "R-D20-21-V2",
+    "desc": "2026-10-20 to 2026-10-21, vendor 2 (Campus Grill)",
+    "from": "2026-10-20",
+    "to": "2026-10-21",
+    "vendor": 2
+   },
+   "orderCount": 6,
+   "volume": [
+    {
+     "vendor": "Campus Grill",
+     "placed": 6,
+     "byStatus": {
+      "Order Placed": 1,
+      "Preparing": 1,
+      "Ready for Pickup": 0,
+      "Completed": 3,
+      "Rejected": 1
+     },
+     "net": 3825,
+     "items": 10,
+     "counted": 5,
+     "avg": 765
+    }
+   ],
+   "volumeTotals": {
+    "placed": 6,
+    "net": 3825,
+    "items": 10,
+    "avg": 765
+   },
+   "peak": {
+    "hours": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "weekdays": [
+     0,
+     0,
+     3,
+     3,
+     0,
+     0,
+     0
+    ],
+    "days": {
+     "2026-10-20": 3,
+     "2026-10-21": 3
+    },
+    "peakHours": [
+     12
+    ],
+    "peakCount": 3,
+    "peakWeekdays": [
+     2,
+     3
+    ],
+    "peakWeekdayCount": 3,
+    "perVendor": [
+     {
+      "vendor": "Campus Grill",
+      "peakHours": [
+       12
+      ],
+      "count": 3
+     }
+    ]
+   },
+   "usage": {
+    "total": 6,
+    "students": 4,
+    "perStudent": "1.50",
+    "byStatus": {
+     "Order Placed": 1,
+     "Preparing": 1,
+     "Ready for Pickup": 0,
+     "Completed": 3,
+     "Rejected": 1
+    },
+    "transitions": 11,
+    "deducted": 4125,
+    "refunded": 300,
+    "net": 3825,
+    "vendorsWithOrders": 1,
+    "first": "2026-10-20T08:30:00.000Z",
+    "last": "2026-10-21T18:30:00.000Z"
+   }
+  },
+  {
+   "id": "R-D22",
+   "desc": "2026-10-22 only (tie in peak hour)",
+   "criteria": {
+    "id": "R-D22",
+    "desc": "2026-10-22 only (tie in peak hour)",
+    "from": "2026-10-22",
+    "to": "2026-10-22",
+    "vendor": null
+   },
+   "orderCount": 7,
+   "volume": [
+    {
+     "vendor": "Brick Oven Express",
+     "placed": 3,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 1,
+      "Ready for Pickup": 1,
+      "Completed": 0,
+      "Rejected": 1
+     },
+     "net": 900,
+     "items": 2,
+     "counted": 2,
+     "avg": 450
+    },
+    {
+     "vendor": "Campus Grill",
+     "placed": 2,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 2,
+      "Rejected": 0
+     },
+     "net": 450,
+     "items": 2,
+     "counted": 2,
+     "avg": 225
+    },
+    {
+     "vendor": "Green Bowl",
+     "placed": 2,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 2,
+      "Rejected": 0
+     },
+     "net": 1125,
+     "items": 3,
+     "counted": 2,
+     "avg": 563
+    },
+    {
+     "vendor": "Quiet Corner Cafe",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    }
+   ],
+   "volumeTotals": {
+    "placed": 7,
+    "net": 2475,
+    "items": 7,
+    "avg": 413
+   },
+   "peak": {
+    "hours": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "weekdays": [
+     0,
+     0,
+     0,
+     0,
+     7,
+     0,
+     0
+    ],
+    "days": {
+     "2026-10-22": 7
+    },
+    "peakHours": [
+     12,
+     19
+    ],
+    "peakCount": 3,
+    "peakWeekdays": [
+     4
+    ],
+    "peakWeekdayCount": 7,
+    "perVendor": [
+     {
+      "vendor": "Brick Oven Express",
+      "peakHours": [
+       12
+      ],
+      "count": 2
+     },
+     {
+      "vendor": "Campus Grill",
+      "peakHours": [
+       12,
+       19
+      ],
+      "count": 1
+     },
+     {
+      "vendor": "Green Bowl",
+      "peakHours": [
+       7,
+       19
+      ],
+      "count": 1
+     },
+     {
+      "vendor": "Quiet Corner Cafe",
+      "peakHours": [],
+      "count": 0
+     }
+    ]
+   },
+   "usage": {
+    "total": 7,
+    "students": 5,
+    "perStudent": "1.40",
+    "byStatus": {
+     "Order Placed": 0,
+     "Preparing": 1,
+     "Ready for Pickup": 1,
+     "Completed": 4,
+     "Rejected": 1
+    },
+    "transitions": 16,
+    "deducted": 2975,
+    "refunded": 500,
+    "net": 2475,
+    "vendorsWithOrders": 3,
+    "first": "2026-10-22T07:00:00.000Z",
+    "last": "2026-10-22T19:45:00.000Z"
+   }
+  },
+  {
+   "id": "R-FROM21",
+   "desc": "From 2026-10-21, no To date",
+   "criteria": {
+    "id": "R-FROM21",
+    "desc": "From 2026-10-21, no To date",
+    "from": "2026-10-21",
+    "to": "",
+    "vendor": null
+   },
+   "orderCount": 14,
+   "volume": [
+    {
+     "vendor": "Brick Oven Express",
+     "placed": 5,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 1,
+      "Ready for Pickup": 1,
+      "Completed": 2,
+      "Rejected": 1
+     },
+     "net": 2325,
+     "items": 7,
+     "counted": 4,
+     "avg": 581
+    },
+    {
+     "vendor": "Campus Grill",
+     "placed": 5,
+     "byStatus": {
+      "Order Placed": 1,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 4,
+      "Rejected": 0
+     },
+     "net": 2575,
+     "items": 7,
+     "counted": 5,
+     "avg": 515
+    },
+    {
+     "vendor": "Green Bowl",
+     "placed": 4,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 4,
+      "Rejected": 0
+     },
+     "net": 2625,
+     "items": 7,
+     "counted": 4,
+     "avg": 656
+    },
+    {
+     "vendor": "Quiet Corner Cafe",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    }
+   ],
+   "volumeTotals": {
+    "placed": 14,
+    "net": 7525,
+    "items": 21,
+    "avg": 579
+   },
+   "peak": {
+    "hours": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3,
+     0,
+     0,
+     0,
+     0
+    ],
+    "weekdays": [
+     0,
+     0,
+     0,
+     7,
+     7,
+     0,
+     0
+    ],
+    "days": {
+     "2026-10-21": 7,
+     "2026-10-22": 7
+    },
+    "peakHours": [
+     12
+    ],
+    "peakCount": 6,
+    "peakWeekdays": [
+     3,
+     4
+    ],
+    "peakWeekdayCount": 7,
+    "perVendor": [
+     {
+      "vendor": "Brick Oven Express",
+      "peakHours": [
+       12
+      ],
+      "count": 2
+     },
+     {
+      "vendor": "Campus Grill",
+      "peakHours": [
+       12
+      ],
+      "count": 3
+     },
+     {
+      "vendor": "Green Bowl",
+      "peakHours": [
+       7,
+       11,
+       12,
+       19
+      ],
+      "count": 1
+     },
+     {
+      "vendor": "Quiet Corner Cafe",
+      "peakHours": [],
+      "count": 0
+     }
+    ]
+   },
+   "usage": {
+    "total": 14,
+    "students": 5,
+    "perStudent": "2.80",
+    "byStatus": {
+     "Order Placed": 1,
+     "Preparing": 1,
+     "Ready for Pickup": 1,
+     "Completed": 10,
+     "Rejected": 1
+    },
+    "transitions": 34,
+    "deducted": 8025,
+    "refunded": 500,
+    "net": 7525,
+    "vendorsWithOrders": 3,
+    "first": "2026-10-21T00:00:00.000Z",
+    "last": "2026-10-22T19:45:00.000Z"
+   }
+  },
+  {
+   "id": "R-V4",
+   "desc": "All dates, vendor 4 (Quiet Corner Cafe, no orders)",
+   "criteria": {
+    "id": "R-V4",
+    "desc": "All dates, vendor 4 (Quiet Corner Cafe, no orders)",
+    "from": "",
+    "to": "",
+    "vendor": 4
+   },
+   "orderCount": 0,
+   "volume": [
+    {
+     "vendor": "Quiet Corner Cafe",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    }
+   ],
+   "volumeTotals": {
+    "placed": 0,
+    "net": 0,
+    "items": 0,
+    "avg": null
+   },
+   "peak": {
+    "hours": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "weekdays": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "days": {},
+    "peakHours": [],
+    "peakCount": 0,
+    "peakWeekdays": [],
+    "peakWeekdayCount": 0,
+    "perVendor": [
+     {
+      "vendor": "Quiet Corner Cafe",
+      "peakHours": [],
+      "count": 0
+     }
+    ]
+   },
+   "usage": {
+    "total": 0,
+    "students": 0,
+    "perStudent": null,
+    "byStatus": {
+     "Order Placed": 0,
+     "Preparing": 0,
+     "Ready for Pickup": 0,
+     "Completed": 0,
+     "Rejected": 0
+    },
+    "transitions": 0,
+    "deducted": 0,
+    "refunded": 0,
+    "net": 0,
+    "vendorsWithOrders": 0,
+    "first": null,
+    "last": null
+   }
+  },
+  {
+   "id": "R-EMPTY",
+   "desc": "2026-10-25 to 2026-10-26 (no orders)",
+   "criteria": {
+    "id": "R-EMPTY",
+    "desc": "2026-10-25 to 2026-10-26 (no orders)",
+    "from": "2026-10-25",
+    "to": "2026-10-26",
+    "vendor": null
+   },
+   "orderCount": 0,
+   "volume": [
+    {
+     "vendor": "Brick Oven Express",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    },
+    {
+     "vendor": "Campus Grill",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    },
+    {
+     "vendor": "Green Bowl",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    },
+    {
+     "vendor": "Quiet Corner Cafe",
+     "placed": 0,
+     "byStatus": {
+      "Order Placed": 0,
+      "Preparing": 0,
+      "Ready for Pickup": 0,
+      "Completed": 0,
+      "Rejected": 0
+     },
+     "net": 0,
+     "items": 0,
+     "counted": 0,
+     "avg": null
+    }
+   ],
+   "volumeTotals": {
+    "placed": 0,
+    "net": 0,
+    "items": 0,
+    "avg": null
+   },
+   "peak": {
+    "hours": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "weekdays": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "days": {},
+    "peakHours": [],
+    "peakCount": 0,
+    "peakWeekdays": [],
+    "peakWeekdayCount": 0,
+    "perVendor": [
+     {
+      "vendor": "Brick Oven Express",
+      "peakHours": [],
+      "count": 0
+     },
+     {
+      "vendor": "Campus Grill",
+      "peakHours": [],
+      "count": 0
+     },
+     {
+      "vendor": "Green Bowl",
+      "peakHours": [],
+      "count": 0
+     },
+     {
+      "vendor": "Quiet Corner Cafe",
+      "peakHours": [],
+      "count": 0
+     }
+    ]
+   },
+   "usage": {
+    "total": 0,
+    "students": 0,
+    "perStudent": null,
+    "byStatus": {
+     "Order Placed": 0,
+     "Preparing": 0,
+     "Ready for Pickup": 0,
+     "Completed": 0,
+     "Rejected": 0
+    },
+    "transitions": 0,
+    "deducted": 0,
+    "refunded": 0,
+    "net": 0,
+    "vendorsWithOrders": 0,
+    "first": null,
+    "last": null
+   }
+  }
+ ]
+}
